@@ -37,7 +37,7 @@
   "dependencies": {
     "@ncpa0cpl/mutex.js": "^1.0.1",
     "@ncpa0cpl/vanilla-jsx": "^0.0.1-alpha.56",
-    "@ncpa0cpl/vrouter": "^0.0.15",
+    "@ncpa0cpl/vrouter": "^0.0.16",
     "@sentry/browser": "^11.14.0",
     "adwavecss": "0.4.1",
     "adwaveui": "^0.4.1",

@@ -1,4 +1,5 @@
 import { vrouter } from "@ncpa0cpl/vrouter";
+import { SentryService } from "../services/sentry-service/sentry-service";
 import { UserService } from "../services/user-service/user-service";
 import { AboutPage } from "./about/about";
 import { ErrorPage } from "./error/error";
@@ -85,6 +86,18 @@ export const Router = vrouter({
       }),
     };
   },
+  onTransitionError(err) {
+    if (err instanceof Error) {
+      if (err.name === "AbortError" || err.name === "InvalidStateError") {
+        return;
+      }
+    }
+    SentryService.error(err);
+  },
+});
+
+Router.setErrorHandler((err) => {
+  SentryService.error(err);
 });
 
 declare global {
