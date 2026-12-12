@@ -2,7 +2,7 @@
     position: fixed;
     bottom: 0;
     right: 0;
-    padding: 1em;
+    padding: .4em;
 
     & button {
         width: 2.2em;

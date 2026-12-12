@@ -1,8 +1,8 @@
-import { Button, Card, Typography } from "adwavecss";
-import "./styles.css";
 import { ReadonlySignal } from "@ncpa0cpl/vanilla-jsx/signals";
+import { Button, Card, Typography } from "adwavecss";
 import { PageLayout } from "../../components/page-layout/page-layout";
 import { Router } from "../routes";
+import "./styles.css";
 
 export const ErrorPage = (
   props: { params: ReadonlySignal<{ message?: string }> },

@@ -1,6 +1,6 @@
 import { Button, Theme } from "adwavecss";
-import "./styles.css";
 import { Icon } from "../../assets/icons";
+import "./styles.css";
 
 const LS_THEME_KEY = "adw-theme";
 
@@ -12,10 +12,14 @@ export const ThemeSwitch = () => {
         provider.classList.add(Theme.light);
         provider.classList.remove(Theme.dark);
         localStorage.setItem(LS_THEME_KEY, Theme.light);
+        document.querySelector("html")!.style.backgroundColor =
+          "hsl(0, 0%, 12.12%)";
       } else {
         provider.classList.add(Theme.dark);
         provider.classList.remove(Theme.light);
         localStorage.setItem(LS_THEME_KEY, Theme.dark);
+        document.querySelector("html")!.style.backgroundColor =
+          "hsl(0, 0%, 96%)";
       }
     }
   };

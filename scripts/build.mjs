@@ -227,6 +227,7 @@ function runServer() {
         ["--hot", p("src/server/start.ts"), "--debug"],
         {
           stdio: "inherit",
+          env: process.env,
         },
       );
 

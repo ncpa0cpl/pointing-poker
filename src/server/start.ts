@@ -35,13 +35,15 @@ const timeFrame = Number(process.env.LIMIT_TIMEFRAME ?? 60_000);
 const tlsCert = tlsCertLocation ? Bun.file(tlsCertLocation) : undefined;
 const tlsKey = tlsKeyLocation ? Bun.file(tlsKeyLocation) : undefined;
 
-const hostnamesList = isDev
+const hostnamesList = hostnames
+  ? (hostnames ? hostnames.split(",").map(h => h.trim()) : [])
+  : isDev
   ? ["http://localhost:8080"]
-  : (hostnames ? hostnames.split(",").map(h => h.trim()) : []);
+  : undefined;
 
 logger.info(
   `ENV:
-  HOSTNAMES=[${hostnamesList.join(", ")}]
+  HOSTNAMES=[${hostnamesList?.join(", ") ?? ""}]
   PORT=${port}
   FORCE_TLS=${forceTls}
   TLS_CERT=${tlsCertLocation}

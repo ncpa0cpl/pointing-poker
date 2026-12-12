@@ -1,6 +1,5 @@
 .chat-window {
     justify-content: space-between;
-    max-height: calc(100% - 2.5em);
 
     & > div {
         max-height: calc(100% - 1.5em);
